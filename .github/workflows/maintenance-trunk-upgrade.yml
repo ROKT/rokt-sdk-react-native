@@ -6,18 +6,21 @@ on:
     - cron: 0 0 1 * *
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   trunk-upgrade:
     name: Run trunk upgrade
+    permissions:
+      contents: write
+      pull-requests: write
     uses: ROKT/rokt-workflows/.github/workflows/trunk-upgrade.yml@1859338d7c2c2b873233505c751acbf09fb218d5 # main
 
   trunk-check:
     name: Trunk code check
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
