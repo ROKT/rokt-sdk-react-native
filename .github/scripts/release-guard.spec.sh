@@ -94,11 +94,8 @@ assert_publish 'publish on maintenance branch fails when main_version is empty' 
 assert_draft 'draft major on main fails when npm_latest is empty' 'fail' 'main maintenance/6.x' 'main' 'major' '6.0.0' ''
 
 # main() argument order and env wiring checks
-main_out=""
-if main_out="$(REF_NAME='main' CURRENT_VERSION='6.0.0' BUMP_TYPE='patch' NPM_LATEST='6.0.0' main draft 2>&1)"; then
-	:
-fi
 protected_branches='main'
+# shellcheck disable=SC2310 # the guard's result is the outcome under test here
 if ! REF_NAME='main' CURRENT_VERSION='6.0.0' BUMP_TYPE='patch' NPM_LATEST='6.0.0' main draft 2>/dev/null; then
 	printf 'not ok  main draft wiring failed\n' >&2
 	exit 1
@@ -106,6 +103,7 @@ fi
 check_count=$((check_count + 1))
 printf 'ok  main draft wiring -> pass\n'
 
+# shellcheck disable=SC2310 # the guard's result is the outcome under test here
 if ! REF_NAME='main' CURRENT_VERSION='6.0.1' PREV_VERSION='6.0.0' NPM_LATEST='6.0.0' main publish 2>/dev/null; then
 	printf 'not ok  main publish wiring failed\n' >&2
 	exit 1
@@ -129,6 +127,7 @@ gh() {
 }
 export GITHUB_REPOSITORY='ROKT/rokt-sdk-react-native'
 export GH_TOKEN='test-token'
+# shellcheck disable=SC2310 # the guard's result is the outcome under test here
 if ! is_branch_protected 'main'; then
 	printf 'not ok  is_branch_protected true case failed\n' >&2
 	exit 1
@@ -136,6 +135,7 @@ fi
 check_count=$((check_count + 1))
 printf 'ok  is_branch_protected true -> pass\n'
 
+# shellcheck disable=SC2310 # the guard's result is the outcome under test here
 err_msg="$(is_branch_protected 'err500' 2>&1 || true)"
 if [[ ${err_msg} != *'HTTP 502 Bad Gateway'* ]]; then
 	printf 'not ok  is_branch_protected 502 error not surfaced: %s\n' "${err_msg}" >&2
@@ -144,6 +144,7 @@ fi
 check_count=$((check_count + 1))
 printf 'ok  is_branch_protected surfaces API errors -> pass\n'
 
+# shellcheck disable=SC2310 # the guard's result is the outcome under test here
 if is_branch_protected 'missing' 2>/dev/null; then
 	printf 'not ok  is_branch_protected 404 should return non-zero\n' >&2
 	exit 1

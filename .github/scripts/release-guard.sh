@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# Every guard function below is called as an if or ! condition on purpose: each one checks its own
+# commands and returns its result explicitly, so it does not rely on set -e inside the function.
+# shellcheck disable=SC2310
 set -euo pipefail
 
 # Enforces branch protection and maintenance-branch ordering guards for Release – Draft and
@@ -20,16 +23,17 @@ parse_major() {
 
 is_branch_protected() {
 	local branch="$1"
-	local err_file protected
+	local err_file err_text protected
 
 	: "${GITHUB_REPOSITORY:?}" "${GH_TOKEN:?}"
-	err_file="$(mktemp)"
+	err_file="$(mktemp)" || return 2
 	if ! protected="$(gh api "repos/${GITHUB_REPOSITORY}/branches/${branch}" --jq '.protected' 2>"${err_file}")"; then
 		if grep -q '404' "${err_file}"; then
 			rm -f "${err_file}"
 			return 1
 		fi
-		printf '::error::Failed to query branch protection for %s: %s\n' "${branch}" "$(tr '\n' ' ' <"${err_file}")" >&2
+		err_text="$(tr '\n' ' ' <"${err_file}")"
+		printf '::error::Failed to query branch protection for %s: %s\n' "${branch}" "${err_text}" >&2
 		rm -f "${err_file}"
 		return 2
 	fi
