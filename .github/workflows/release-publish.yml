@@ -16,8 +16,25 @@ permissions:
   contents: read
 
 jobs:
+  check-release-branch:
+    name: Check release branch guards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Enforce release branch and major guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
+        run: bash .github/scripts/release-guard.sh publish
+
   build-package:
     name: Build and Package Rokt.Widget
+    needs: check-release-branch
     runs-on: ubuntu-latest
     outputs:
       package-filename: ${{ steps.build-and-package.outputs.package-filename }}
@@ -163,7 +180,7 @@ jobs:
           echo "npm-tag=$npm_tag" >> $GITHUB_OUTPUT
 
   publish-npm:
-    needs: [build-package, setup-and-version]
+    needs: [check-release-branch, build-package, setup-and-version]
     runs-on: ubuntu-latest
     environment: npm-publish
     # Publishes from different branches run one at a time, so each reads npm's latest only after the
