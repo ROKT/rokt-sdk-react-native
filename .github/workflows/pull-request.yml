@@ -30,6 +30,9 @@ jobs:
       - name: Verify release dist-tag rules
         run: bash .github/scripts/npm-dist-tag.spec.sh
 
+      - name: Verify release guard rules
+        run: bash .github/scripts/release-guard.spec.sh
+
       - name: Select required jobs
         id: changes
         env:

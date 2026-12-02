@@ -54,6 +54,13 @@ jobs:
         run: |
           version_from_file=$(head -n 1 VERSION)
           echo "release-version=$version_from_file" >> $GITHUB_OUTPUT
+      - name: Enforce release branch and major guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
+          BUMP_TYPE: ${{ github.event.inputs.bump-type }}
+          CURRENT_VERSION: ${{ steps.version-file.outputs.release-version }}
+        run: bash .github/scripts/release-guard.sh draft
       - name: Bump version
         id: bump-version
         uses: actions-ecosystem/action-bump-semver@34e334551143a5301f38c830e44a22273c6ff5c5 # v1.0.0

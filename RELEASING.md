@@ -19,7 +19,10 @@ fails instead of publishing. A prerelease never moves a stable tag: it is publis
 ## Publishing a release
 
 1. In Actions, run **Release – Draft** on `main` or on `maintenance/<N>.x`, and choose `patch`,
-   `minor` or `major`. Major releases can only be drafted from `main`.
+   `minor` or `major`. Major releases can only be drafted from `main`, and only after
+   `maintenance/<N>.x` for the current major `<N>` exists and is protected. Both
+   **Release – Draft** and **Release – Publish** verify that the target branch is protected and
+   that `maintenance/<N>.x` is created and protected before a new major can be drafted or published.
 2. The workflow opens a `release/<version>` pull request into the branch it ran on. That pull request
    bumps `VERSION` and the `package.json` versions, and adds the `CHANGELOG.md` entry generated from
    the commit history.
@@ -31,11 +34,11 @@ fails instead of publishing. A prerelease never moves a stable tag: it is publis
 ## Maintenance branches
 
 - **Cutting one.** Before the first breaking change for the next major merges into `main`:
-  1. Add `maintenance/<N>.x` by its exact name to the deployment branches of the `npm-publish` and
+  1. Create `maintenance/<N>.x` from `main`, where `<N>` is the current major, and protect it like
+     `main`.
+  2. Add `maintenance/<N>.x` by its exact name to the deployment branches of the `npm-publish` and
      `release` environments (Settings › Environments). Without it, drafting and publishing from the
      branch fail. Do not add a pattern such as `maintenance/*`: any branch it matches could publish.
-  2. Create `maintenance/<N>.x` from `main`, where `<N>` is the current major, and protect it like
-     `main`.
 - **Fixes.** Open a pull request against the branch the fix is for. A fix that applies to both lines
   goes to each branch in its own pull request.
 - **Installing.** Apps that stay on an older major pin a range, for example
