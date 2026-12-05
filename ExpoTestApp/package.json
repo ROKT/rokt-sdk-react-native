@@ -22,5 +22,26 @@
     "@types/react": "~19.1.0",
     "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.9",
+    "postcss": "8.5.33",
+    "react-native": {
+      "glob": "7.2.3",
+      "minimatch": "3.1.5"
+    },
+    "@react-native/codegen": {
+      "glob": "7.2.3",
+      "minimatch": "3.1.5"
+    },
+    "rimraf": {
+      "glob": "7.2.3",
+      "minimatch": "3.1.5"
+    },
+    "test-exclude": {
+      "glob": "7.2.3",
+      "minimatch": "3.1.5"
+    }
+  }
 }
