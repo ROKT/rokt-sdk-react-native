@@ -10,7 +10,7 @@
     "build": "rm -rf ./dist && tsc",
     "test": "jest --runInBand",
     "build:plugin": "tsc --build plugin",
-    "clean:plugin": "expo-module clean plugin"
+    "clean:plugin": "rm -rf plugin/build"
   },
   "keywords": [
     "Rokt React Native SDK"
@@ -58,7 +58,6 @@
     "@typescript-eslint/eslint-plugin": "^5.59.7",
     "@typescript-eslint/parser": "^5.59.7",
     "eslint": "^8.41.0",
-    "expo-module-scripts": "^2.0.0",
     "jest": "^29.7.0",
     "jest-util": "^29.7.0",
     "react": "19.1.0",
