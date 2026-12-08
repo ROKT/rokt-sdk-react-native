@@ -27,9 +27,10 @@ fails instead of publishing. A prerelease never moves a stable tag: it is publis
    bumps `VERSION` and the `package.json` versions, and adds the `CHANGELOG.md` entry generated from
    the commit history.
 3. Review the changelog and merge the pull request.
-4. The `VERSION` change on the branch starts **Release – Publish**. It builds the package, runs the
-   iOS and Android builds and tests, publishes the verified tarball to npm, and creates the GitHub
-   release and the `<version>` tag that the podspec points to.
+4. The `VERSION` change on the branch starts **Release – Publish**. It builds the package, publishes
+   that tarball to npm after checking its SHA-256, and creates the GitHub release and the
+   `<version>` tag that the podspec points to. The iOS and Android sample app builds and tests run on
+   every change before it merges, so the release does not run them again.
 
 ## Maintenance branches
 
